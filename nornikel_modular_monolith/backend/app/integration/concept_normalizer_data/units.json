@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "description": "Unit normalization rules. Add new unit patterns without changing code.",
+  "units": [
+    {"pattern": "\\bg/?l\\b", "canonical": "g/L", "case_insensitive": true},
+    {"pattern": "\\bmg/?l\\b", "canonical": "mg/L", "case_insensitive": true},
+    {"pattern": "\\bkg/?t\\b", "canonical": "kg/t", "case_insensitive": true},
+    {"pattern": "\\bm3/?h\\b", "canonical": "m³/h", "case_insensitive": true},
+    {"pattern": "\\b°?c\\b", "canonical": "°C", "case_insensitive": false},
+    {"pattern": "\\bmpa\\b", "canonical": "MPa", "case_insensitive": true},
+    {"pattern": "\\bkpa\\b", "canonical": "kPa", "case_insensitive": true},
+    {"pattern": "\\bppm\\b", "canonical": "ppm", "case_insensitive": true},
+    {"pattern": "\\bph\\b", "canonical": "pH", "case_insensitive": false}
+  ]
+}

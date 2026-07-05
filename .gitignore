@@ -1,0 +1,15 @@
+.next/
+node_modules/
+dev.log
+server.log
+*.log
+.env
+.env.local
+.env.*.local
+nornikel_modular_monolith/data/
+download/
+dist/
+coverage/
+.turbo/
+Thumbs.db
+.DS_Store

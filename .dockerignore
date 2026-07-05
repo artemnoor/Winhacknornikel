@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+dev.log
+server.log
+npm-debug.log*
+Dockerfile
+docker-compose.yml
+.env
+.env.local
+.env.*.local
+*.log
+nornikel_modular_monolith/**/data
+download

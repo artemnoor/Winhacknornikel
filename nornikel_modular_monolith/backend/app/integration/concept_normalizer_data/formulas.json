@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "description": "Chemical formula normalization rules. Detects element+number patterns and converts to subscript.",
+  "formulas": [
+    {"pattern": "\\bH2SO4\\b", "canonical": "H₂SO₄", "case_insensitive": true},
+    {"pattern": "\\bSO2\\b", "canonical": "SO₂", "case_insensitive": false},
+    {"pattern": "\\bCO2\\b", "canonical": "CO₂", "case_insensitive": false},
+    {"pattern": "\\bH2O\\b", "canonical": "H₂O", "case_insensitive": true},
+    {"pattern": "\\bNi2\\+\\b", "canonical": "Ni²⁺", "case_insensitive": false},
+    {"pattern": "\\bFe3\\+\\b", "canonical": "Fe³⁺", "case_insensitive": false}
+  ],
+  "generic_element_pattern": "\\b([A-Z][a-z]?)(\\d+(?:\\.\\d+)?)\\b",
+  "subscript_digits": "₀₁₂₃₄₅₆₇₈₉",
+  "superscript_digits": "⁰¹²³⁴⁵⁶⁷⁸⁹"
+}

@@ -1,0 +1,20 @@
+{
+  "confidence": "null",
+  "data": {
+    "example": {
+      "document_id": "str",
+      "filename": "str",
+      "status": "str"
+    },
+    "message": "str",
+    "mode": "str"
+  },
+  "debug": {
+    "mode": "str"
+  },
+  "errors": [],
+  "module": "str",
+  "status": "str",
+  "version": "str",
+  "warnings": []
+}

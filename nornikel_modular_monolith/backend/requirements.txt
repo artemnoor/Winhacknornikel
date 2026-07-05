@@ -1,0 +1,45 @@
+# ===== Group 1: Foundation of Documents =====
+# Core web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+python-multipart==0.0.20
+
+# Parser module: PDF / DOCX / XLSX
+PyMuPDF==1.25.2
+pdfplumber==0.11.4
+python-docx==1.1.2
+openpyxl==3.1.5
+
+# OCR module: image processing + tesseract bindings
+Pillow==11.0.0
+opencv-python-headless==4.10.0.84
+numpy==2.2.1
+pytesseract==0.3.13
+
+# Tests
+pytest==8.3.4
+httpx==0.28.1
+
+# ===== Group 2: Semantic Extraction =====
+# Term normalization + entities: fuzzy matching, Russian lemmatization, unit parsing
+rapidfuzz==3.10.1
+pymorphy3==2.0.6
+pint==0.24.4
+PyYAML==6.0.2
+
+# ===== Group 4: Graph & Search =====
+# Knowledge graph construction + traversal
+networkx==3.4.2
+
+# ===== Optional / heavy dependencies =====
+# PaddleOCR (PP-OCRv5) is the preferred OCR backend in `auto` mode, but it pulls in
+# hundreds of MB of model weights and paddlepaddle. We keep it as an optional install
+# so the backend can run with tesseract-only or mock-only fallbacks.
+# Install separately with: pip install -r requirements-optional.txt
+#
+# spaCy + gliner are optional NLP backends for entity extraction. The entities
+# module falls back to dictionary+rules when these are not installed.
+# spacy>=3.7.0
+# gliner>=0.2.0
+python-dotenv==1.0.1

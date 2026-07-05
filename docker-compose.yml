@@ -1,0 +1,45 @@
+services:
+  backend:
+    build:
+      context: ./nornikel_modular_monolith/backend
+      dockerfile: Dockerfile
+    image: nornikel-modular-monolith-backend:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./nornikel_modular_monolith/data:/app/data
+    environment:
+      MONOLITH_DATA_DIR: /app/data
+      USE_REAL_DOCUMENTS: "1"
+      USE_REAL_STORAGE: "1"
+      USE_REAL_PARSER: "1"
+      USE_REAL_OCR: "1"
+      USE_REAL_SLICER: "1"
+      OCR_BACKEND: auto
+      OCR_LANG: rus+eng
+      OCR_VERSION: PP-OCRv5
+      PARSER_TABLE_TIMEOUT_SECONDS: "12"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nornikel-modular-monolith-frontend:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    env_file:
+      - .env.local
+    environment:
+      BACKEND_URL: http://backend:8000
+      BACKEND_MANAGED_EXTERNALLY: "1"
+    restart: unless-stopped

@@ -1,0 +1,6 @@
+# ===== Optional / heavy dependencies =====
+# PaddleOCR (PP-OCRv5) — preferred OCR backend in `auto` mode.
+# Pulls paddlepaddle + hundreds of MB of model weights.
+# When not installed, OCR falls back to tesseract, then to mock.
+paddlepaddle==3.0.0
+paddleocr==2.9.1

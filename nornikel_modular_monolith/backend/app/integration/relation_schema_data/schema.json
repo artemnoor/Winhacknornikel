@@ -1,0 +1,141 @@
+{
+  "version": "v3.0",
+  "description": "Relation schema with direction resolver — source_types/target_types define semantic direction. No keyword hardcode.",
+  "relation_types": [
+    {
+      "name": "uses_material",
+      "description": "Process uses a material as input",
+      "source_types": ["Process"],
+      "target_types": ["Material"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Process is always source, Material is always target"
+    },
+    {
+      "name": "has_parameter",
+      "description": "Process or Experiment has a measurable parameter (NOT Material — materials have properties, not parameters)",
+      "source_types": ["Process", "Experiment"],
+      "target_types": ["Parameter", "Property"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Process/Experiment is source, Parameter/Property is target. Materials CANNOT be source."
+    },
+    {
+      "name": "operates_at_condition",
+      "description": "Process operates under specific conditions",
+      "source_types": ["Process", "Experiment"],
+      "target_types": ["Parameter", "Property", "Condition"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Process is source, Condition/Parameter is target"
+    },
+    {
+      "name": "has_property",
+      "description": "Material has a physical/chemical property",
+      "source_types": ["Material"],
+      "target_types": ["Property"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Material is source, Property is target"
+    },
+    {
+      "name": "has_result",
+      "description": "Process produces a result/outcome",
+      "source_types": ["Process", "Experiment"],
+      "target_types": ["Result"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Process is source, Result is target"
+    },
+    {
+      "name": "uses_equipment",
+      "description": "Process uses equipment",
+      "source_types": ["Process", "Experiment"],
+      "target_types": ["Equipment"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Process is source, Equipment is target"
+    },
+    {
+      "name": "has_stage",
+      "description": "Process has a stage/step",
+      "source_types": ["Process"],
+      "target_types": ["Process"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Parent process is source, stage process is target"
+    },
+    {
+      "name": "uses_method",
+      "description": "Experiment uses a method",
+      "source_types": ["Experiment", "Process"],
+      "target_types": ["Process", "Publication"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Experiment is source, Method is target"
+    },
+    {
+      "name": "measured_by",
+      "description": "Parameter measured by equipment/method",
+      "source_types": ["Parameter", "Property"],
+      "target_types": ["Equipment", "Unit"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Parameter is source, Equipment is target"
+    },
+    {
+      "name": "performed_at",
+      "description": "Process performed at facility/location",
+      "source_types": ["Process", "Experiment"],
+      "target_types": ["Facility", "Geography"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Process is source, Facility is target"
+    },
+    {
+      "name": "performed_by",
+      "description": "Process performed by expert/team",
+      "source_types": ["Process", "Experiment"],
+      "target_types": ["Expert", "Facility"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Process is source, Expert is target"
+    },
+    {
+      "name": "described_in",
+      "description": "Entity described in publication",
+      "source_types": ["Material", "Process", "Equipment", "Result", "Experiment", "Parameter", "Property"],
+      "target_types": ["Publication"],
+      "min_confidence": 0.4,
+      "bidirectional": false,
+      "direction_rule": "Entity is source, Publication is target"
+    },
+    {
+      "name": "validated_by",
+      "description": "Fact validated by experiment/publication",
+      "source_types": ["Result", "Parameter", "Property"],
+      "target_types": ["Experiment", "Publication"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Result is source, Experiment is target"
+    },
+    {
+      "name": "produces_output",
+      "description": "Process produces material output",
+      "source_types": ["Process", "Experiment"],
+      "target_types": ["Material"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Process is source, Material is target"
+    },
+    {
+      "name": "reduces_emission",
+      "description": "Process reduces emission of material",
+      "source_types": ["Process", "Equipment"],
+      "target_types": ["Material"],
+      "min_confidence": 0.5,
+      "bidirectional": false,
+      "direction_rule": "Process is source, Material is target"
+    }
+  ]
+}

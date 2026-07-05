@@ -1,0 +1,12 @@
+{
+  "data_root": "str",
+  "groups": [
+    "str"
+  ],
+  "modules": [
+    "str"
+  ],
+  "service": "str",
+  "status": "str",
+  "version": "str"
+}

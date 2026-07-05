@@ -1,0 +1,252 @@
+{
+  "version": "1.0",
+  "description": "Concept aliases — maps equivalent terms to canonical form. Add new terms here without changing code.",
+  "aliases": [
+    {
+      "canonical": "nickel",
+      "canonical_type": "Material",
+      "aliases": ["Ni", "nickel", "никель", "NICKEL", "Nickel", "Ni²⁺", "Ni2+"],
+      "synonyms": ["nickel metal", "nickel-containing"]
+    },
+    {
+      "canonical": "copper",
+      "canonical_type": "Material",
+      "aliases": ["Cu", "copper", "медь", "Copper", "COPPER"],
+      "synonyms": ["copper metal"]
+    },
+    {
+      "canonical": "cobalt",
+      "canonical_type": "Material",
+      "aliases": ["Co", "cobalt", "кобальт", "Cobalt"],
+      "synonyms": []
+    },
+    {
+      "canonical": "bromine",
+      "canonical_type": "Material",
+      "aliases": ["Br", "бром", "Бром", "БРОМ", "bromine", "Bromine"],
+      "synonyms": []
+    },
+    {
+      "canonical": "sulfur dioxide",
+      "canonical_type": "Material",
+      "aliases": ["SO2", "SO₂", "диоксид серы", "sulfur dioxide", "Sulphur dioxide", "SO2 emissions"],
+      "synonyms": ["sulphur dioxide"]
+    },
+    {
+      "canonical": "sulfuric acid",
+      "canonical_type": "Material",
+      "aliases": ["H2SO4", "H₂SO₄", "серная кислота", "sulfuric acid", "Sulfuric acid"],
+      "synonyms": []
+    },
+    {
+      "canonical": "catholyte",
+      "canonical_type": "Material",
+      "aliases": ["catholyte", "Catholyte", "католит", "Католит"],
+      "synonyms": ["cathodic electrolyte"]
+    },
+    {
+      "canonical": "concentrate",
+      "canonical_type": "Material",
+      "aliases": ["concentrate", "концентрат", "Concentrate"],
+      "synonyms": []
+    },
+    {
+      "canonical": "heap leaching",
+      "canonical_type": "Process",
+      "aliases": ["heap leaching", "Heap leaching", "кучное выщелачивание", "Кучное выщелачивание", "heap leach", "heap-leaching"],
+      "synonyms": ["pile leaching"]
+    },
+    {
+      "canonical": "flotation",
+      "canonical_type": "Process",
+      "aliases": ["flotation", "Flotation", "флотация", "Флотация"],
+      "synonyms": []
+    },
+    {
+      "canonical": "smelting",
+      "canonical_type": "Process",
+      "aliases": ["smelting", "Smelting", "плавка", "Плавка"],
+      "synonyms": ["smelt"]
+    },
+    {
+      "canonical": "electrowinning",
+      "canonical_type": "Process",
+      "aliases": ["electrowinning", "Electrowinning", "электролиз", "Электролиз"],
+      "synonyms": []
+    },
+    {
+      "canonical": "autoclave",
+      "canonical_type": "Equipment",
+      "aliases": ["autoclave", "Autoclave", "автоклав", "Автоклав"],
+      "synonyms": []
+    },
+    {
+      "canonical": "furnace",
+      "canonical_type": "Equipment",
+      "aliases": ["furnace", "Furnace", "печь", "Печь"],
+      "synonyms": []
+    },
+    {
+      "canonical": "pH",
+      "canonical_type": "Property",
+      "aliases": ["pH", "PH", "ph", "водородный показатель"],
+      "synonyms": []
+    },
+    {
+      "canonical": "temperature",
+      "canonical_type": "Parameter",
+      "aliases": ["temperature", "Temperature", "температура", "Температура", "temp"],
+      "synonyms": []
+    },
+    {
+      "canonical": "recovery",
+      "canonical_type": "Result",
+      "aliases": ["recovery", "Recovery", "извлечение", "Извлечение", "yield", "extraction"],
+      "synonyms": []
+    },
+    {
+      "canonical": "pressure",
+      "canonical_type": "Parameter",
+      "aliases": ["pressure", "Pressure", "давление", "Давление", "давлении", "давления"],
+      "synonyms": []
+    },
+    {
+      "canonical": "concentration",
+      "canonical_type": "Parameter",
+      "aliases": ["concentration", "Concentration", "концентрация", "Концентрация", "conc"],
+      "synonyms": []
+    },
+    {
+      "canonical": "current density",
+      "canonical_type": "Parameter",
+      "aliases": ["current density", "Current density", "плотность тока", "Плотность тока", "A/m²", "A/m2", "Am-2"],
+      "synonyms": []
+    },
+    {
+      "canonical": "moisture",
+      "canonical_type": "Parameter",
+      "aliases": ["moisture", "Moisture", "влажность", "Влажность", "humidity"],
+      "synonyms": []
+    },
+    {
+      "canonical": "composition",
+      "canonical_type": "Parameter",
+      "aliases": ["composition", "Composition", "состав", "Состав", "content"],
+      "synonyms": []
+    },
+    {
+      "canonical": "grade",
+      "canonical_type": "Parameter",
+      "aliases": ["grade", "Grade", "содержание", "Содержание", "grade"],
+      "synonyms": []
+    },
+    {
+      "canonical": "capacity",
+      "canonical_type": "Parameter",
+      "aliases": ["capacity", "Capacity", "производительность", "Производительность", "tpa"],
+      "synonyms": []
+    },
+    {
+      "canonical": "acid",
+      "canonical_type": "Material",
+      "aliases": ["acid", "Acid", "кислота", "Кислота", "acidic"],
+      "synonyms": []
+    },
+    {
+      "canonical": "extractant",
+      "canonical_type": "Material",
+      "aliases": ["extractant", "Extractant", "экстрагент", "Экстрагент", "extractants", "экстрагенты"],
+      "synonyms": []
+    },
+    {
+      "canonical": "ore",
+      "canonical_type": "Material",
+      "aliases": ["ore", "Ore", "руда", "Руда", "руды", "mineral"],
+      "synonyms": []
+    },
+    {
+      "canonical": "kiln",
+      "canonical_type": "Equipment",
+      "aliases": ["kiln", "Kiln", "печь", "Печь обжиговая", "calcination kiln", "drying kiln", "rotary kiln"],
+      "synonyms": []
+    },
+    {
+      "canonical": "tankhouse",
+      "canonical_type": "Equipment",
+      "aliases": ["tankhouse", "Tankhouse", "tank-house", "электролизный цех", "цех электролиза"],
+      "synonyms": []
+    },
+    {
+      "canonical": "rectifier",
+      "canonical_type": "Equipment",
+      "aliases": ["rectifier", "Rectifier", "выпрямитель", "Выпрямитель"],
+      "synonyms": []
+    },
+    {
+      "canonical": "cathode",
+      "canonical_type": "Equipment",
+      "aliases": ["cathode", "Cathode", "катод", "Катод", "cathodes"],
+      "synonyms": []
+    },
+    {
+      "canonical": "anode",
+      "canonical_type": "Equipment",
+      "aliases": ["anode", "Anode", "анод", "Анод", "anodes"],
+      "synonyms": []
+    },
+    {
+      "canonical": "leaching",
+      "canonical_type": "Process",
+      "aliases": ["leaching", "Leaching", "выщелачивание", "Выщелачивание", "leach"],
+      "synonyms": []
+    },
+    {
+      "canonical": "calcination",
+      "canonical_type": "Process",
+      "aliases": ["calcination", "Calcination", "кальцинация", "Кальцинация", "кальцинационная", "calcining"],
+      "synonyms": []
+    },
+    {
+      "canonical": "drying",
+      "canonical_type": "Process",
+      "aliases": ["drying", "Drying", "сушка", "Сушка", "сушильная", "dryer"],
+      "synonyms": []
+    },
+    {
+      "canonical": "solvent extraction",
+      "canonical_type": "Process",
+      "aliases": ["solvent extraction", "Solvent extraction", "SX", "жидкостная экстракция", "экстракция растворителем"],
+      "synonyms": ["SX-EW"]
+    },
+    {
+      "canonical": "electrowinning",
+      "canonical_type": "Process",
+      "aliases": ["electrowinning", "Electrowinning", "EW", "электроэкстракция", "электровыскание", "электролиз"],
+      "synonyms": []
+    },
+    {
+      "canonical": "bioleaching",
+      "canonical_type": "Process",
+      "aliases": ["bioleaching", "Bioleaching", "биовыщелачивание", "Биовыщелачивание", "bacterial leaching"],
+      "synonyms": []
+    },
+    {
+      "canonical": "precipitation",
+      "canonical_type": "Process",
+      "aliases": ["precipitation", "Precipitation", "осаждение", "Осаждение", "precipitate"],
+      "synonyms": []
+    },
+    {
+      "canonical": "resource",
+      "canonical_type": "Result",
+      "aliases": ["resource", "Resource", "ресурс", "Ресурс", "reserve", "запас"],
+      "synonyms": []
+    },
+    {
+      "canonical": "cost",
+      "canonical_type": "Result",
+      "aliases": ["cost", "Cost", "CAPEX", "OPEX", "стоимость", "затраты", "operating cost", "capital cost"],
+      "synonyms": []
+    }
+  ]
+}

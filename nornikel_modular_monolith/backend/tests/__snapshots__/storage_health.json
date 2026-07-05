@@ -1,0 +1,14 @@
+{
+  "confidence": "null",
+  "data": {
+    "healthy": "bool",
+    "mode": "str",
+    "module": "str"
+  },
+  "debug": {},
+  "errors": [],
+  "module": "str",
+  "status": "str",
+  "version": "str",
+  "warnings": []
+}

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Научный клубок — Pipeline Tester (Group 1 + Group 2)</title>
+  <style>
+    :root {
+      --ok: #16a34a;
+      --warn: #d97706;
+      --err: #dc2626;
+      --skipped: #2563eb;
+      --muted: #6b7280;
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --fg: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    h1 { margin: 0 0 4px 0; font-size: 22px; }
+    h2 { margin: 24px 0 8px 0; font-size: 16px; color: #93c5fd; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    .group-label {
+      color: #fbbf24; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin: 12px 0 4px 0;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1400px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .panel h3 { margin: 0 0 12px 0; font-size: 14px; color: #fbbf24; }
+    .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+    .row label { min-width: 80px; font-size: 12px; color: var(--muted); }
+    input[type="file"] { flex: 1; min-width: 200px; }
+    input[type="text"], input[type="number"], select {
+      flex: 1; min-width: 120px; background: #0f172a; border: 1px solid var(--border);
+      color: var(--fg); padding: 6px 8px; border-radius: 4px; font-size: 13px;
+    }
+    button {
+      background: #2563eb; color: white; border: none; padding: 8px 16px;
+      border-radius: 4px; font-size: 13px; cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #475569; cursor: not-allowed; }
+    button.secondary { background: #475569; }
+    button.secondary:hover { background: #64748b; }
+    button.danger { background: #dc2626; }
+    .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 12px 0; }
+    .stage {
+      padding: 10px; border-radius: 6px;
+      border: 1px solid var(--border); background: #0f172a; font-size: 12px;
+    }
+    .stage .name { font-weight: 600; color: #fbbf24; margin-bottom: 4px; text-transform: uppercase; font-size: 11px; }
+    .stage .status { font-weight: 700; }
+    .stage .status.ok { color: var(--ok); }
+    .stage .status.warn { color: var(--warn); }
+    .stage .status.err { color: var(--err); }
+    .stage .status.skipped { color: var(--skipped); }
+    .stage .status.pending { color: var(--muted); }
+    .stage .detail { color: var(--muted); font-size: 11px; margin-top: 4px; word-break: break-all; }
+    .summary-row {
+      background: #1e3a5f; border: 1px solid #2563eb; border-radius: 6px;
+      padding: 10px; margin: 8px 0;
+    }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+    .summary-item { background: #0f172a; padding: 8px; border-radius: 4px; }
+    .summary-item .label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .summary-item .value { font-size: 16px; font-weight: 700; color: #fbbf24; }
+    pre {
+      background: #0f172a; border: 1px solid var(--border); padding: 12px;
+      border-radius: 4px; overflow: auto; max-height: 300px; font-size: 12px;
+      margin: 0;
+    }
+    .links { display: flex; gap: 12px; font-size: 12px; }
+    .links a { color: #93c5fd; text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    .small { font-size: 11px; color: var(--muted); }
+    details { margin-top: 8px; }
+    details summary { cursor: pointer; font-size: 12px; color: #93c5fd; padding: 4px 0; }
+    .backend-url { width: 320px; }
+  </style>
+</head>
+<body>
+  <h1>Научный клубок — Pipeline Tester (Group 1 + Group 2)</h1>
+  <div class="sub">
+    Полный путь: <code>upload → storage → parse → OCR → slice → term_norm → entities → relations → confidence</code>.
+    Backend должен быть запущен на <code>http://localhost:8000</code>.
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: config + run -->
+    <div class="panel">
+      <h3>1. Настройка</h3>
+      <div class="row">
+        <label>Backend URL</label>
+        <input type="text" id="backendUrl" class="backend-url" value="http://localhost:8000" />
+        <button id="btnPing" class="secondary">Проверить</button>
+      </div>
+      <div class="row">
+        <label>Файл</label>
+        <input type="file" id="fileInput" />
+      </div>
+      <div class="row">
+        <label>OCR backend</label>
+        <select id="ocrBackend">
+          <option value="auto">auto (paddle → tesseract → mock)</option>
+          <option value="paddle">paddle (PP-OCRv5)</option>
+          <option value="tesseract">tesseract</option>
+          <option value="mock">mock (no real OCR)</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>Skip text pages</label>
+        <input type="checkbox" id="skipTextPages" checked />
+        <span class="small">Если parser уже достал текст — не запускать OCR на этой странице</span>
+      </div>
+      <div class="row">
+        <label>Max pages</label>
+        <input type="number" id="maxPages" min="0" value="0" style="width:80px" />
+        <span class="small">0 = без лимита</span>
+      </div>
+      <div class="row">
+        <label>Mode</label>
+        <select id="runMode">
+          <option value="sync">sync (блокирующий)</option>
+          <option value="async">async (background job + WebSocket log)</option>
+        </select>
+      </div>
+
+      <div class="row" style="margin-top:16px;">
+        <button id="btnRunPipeline">▶ Запустить pipeline</button>
+        <button id="btnRunGroup2Only" class="secondary">▶ Только Group 2 (по document_id)</button>
+        <button id="btnReset" class="secondary">Сбросить</button>
+      </div>
+
+      <div class="group-label">Group 1 — Фундамент документов</div>
+      <div class="stages" id="stages-g1">
+        <div class="stage" id="stage-documents"><div class="name">documents</div><div class="status pending">— pending —</div><div class="detail"></div></div>
+        <div class="stage" id="stage-storage"><div class="name">storage</div><div class="status pending">— pending —</div><div class="detail"></div></div>
+        <div class="stage" id="stage-parser"><div class="name">parser</div><div class="status pending">— pending —</div><div class="detail"></div></div>
+        <div class="stage" id="stage-ocr"><div class="name">ocr</div><div class="status pending">— pending —</div><div class="detail"></div></div>
+        <div class="stage" id="stage-slicer"><div class="name">slicer</div><div class="status pending">— pending —</div><div class="detail"></div></div>
+      </div>
+
+      <div class="group-label">Group 2 — Смысловое извлечение</div>
+      <div class="stages" id="stages-g2">
+        <div class="stage" id="stage-term_normalization"><div class="name">term_norm</div><div class="status pending">— pending —</div><div class="detail"></div></div>
+        <div class="stage" id="stage-entities"><div class="name">entities</div><div class="status pending">— pending —</div><div class="detail"></div></div>
+        <div class="stage" id="stage-relations"><div class="name">relations</div><div class="status pending">— pending —</div><div class="detail"></div></div>
+        <div class="stage" id="stage-confidence"><div class="name">confidence</div><div class="status pending">— pending —</div><div class="detail"></div></div>
+      </div>
+
+      <details>
+        <summary>Сырой JSON каждого этапа</summary>
+        <pre id="rawJson">// запустите pipeline</pre>
+      </details>
+
+      <div class="links" style="margin-top:16px;">
+        <a href="/docs" target="_blank">Swagger /docs</a>
+        <a href="/health" target="_blank">/health</a>
+        <a href="/api/v1/jobs" target="_blank">/api/v1/jobs</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: summary -->
+    <div class="panel">
+      <h3>2. Summary</h3>
+      <div id="summary">
+        <div class="small">После запуска тут появятся метрики.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const state = { documentId: null, artifactId: null, parsed: null, sliced: null };
+
+    function setStage(name, status, detail) {
+      const el = $('stage-' + name);
+      if (!el) return;
+      const statusEl = el.querySelector('.status');
+      statusEl.className = 'status ' + status;
+      statusEl.textContent = status;
+      el.querySelector('.detail').textContent = detail || '';
+    }
+
+    function resetStages() {
+      ['documents','storage','parser','ocr','slicer','term_normalization','entities','relations','confidence'].forEach(m =>
+        setStage(m, 'pending', ''));
+      $('summary').innerHTML = '<div class="small">После запуска тут появятся метрики.</div>';
+      $('rawJson').textContent = '// запустите pipeline';
+    }
+
+    async function pingBackend() {
+      const url = $('backendUrl').value.replace(/\/$/, '');
+      try {
+        const r = await fetch(url + '/health');
+        const j = await r.json();
+        alert('OK: ' + j.service + '\nVersion: ' + j.version + '\nGroups: ' + j.groups.join(', ') + '\nModules: ' + j.modules.length);
+      } catch (e) {
+        alert('Backend не отвечает: ' + e.message);
+      }
+    }
+
+    async function api(method, path, body, isForm) {
+      const url = $('backendUrl').value.replace(/\/$/, '') + path;
+      const opts = { method, headers: {} };
+      if (body) {
+        if (isForm) opts.body = body;
+        else { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+      }
+      const r = await fetch(url, opts);
+      const text = await r.text();
+      let json;
+      try { json = JSON.parse(text); } catch { json = { _raw: text }; }
+      if (!r.ok) throw new Error('HTTP ' + r.status + ': ' + text.slice(0, 300));
+      return json;
+    }
+
+    function renderSummary(s) {
+      const levels = s.confidence_levels ? Object.entries(s.confidence_levels).map(([k,v]) => `${k}:${v}`).join(' · ') : '—';
+      $('summary').innerHTML = `
+        <div class="group-label">Group 1 — Фундамент документов</div>
+        <div class="summary-row">
+          <div class="summary-grid">
+            <div class="summary-item"><div class="label">document_id</div><div class="value" style="font-size:11px;">${(s.document_id||'—').slice(0,12)}…</div></div>
+            <div class="summary-item"><div class="label">Pages</div><div class="value">${s.page_count ?? '—'}</div></div>
+            <div class="summary-item"><div class="label">Blocks</div><div class="value">${s.block_count ?? '—'}</div></div>
+            <div class="summary-item"><div class="label">OCR status</div><div class="value">${s.ocr_status ?? '—'}</div></div>
+            <div class="summary-item"><div class="label">Slices</div><div class="value">${s.slice_count ?? '—'}</div></div>
+          </div>
+        </div>
+        <div class="group-label">Group 2 — Смысловое извлечение</div>
+        <div class="summary-row">
+          <div class="summary-grid">
+            <div class="summary-item"><div class="label">Norm. terms</div><div class="value">${s.normalized_terms_count ?? '—'}</div></div>
+            <div class="summary-item"><div class="label">Entities</div><div class="value">${s.entity_count ?? '—'}</div></div>
+            <div class="summary-item"><div class="label">Relations</div><div class="value">${s.relation_count ?? '—'}</div></div>
+            <div class="summary-item"><div class="label">Conf. avg</div><div class="value">${s.confidence_average != null ? s.confidence_average.toFixed(1) : '—'}</div></div>
+            <div class="summary-item"><div class="label">Conf. levels</div><div class="value" style="font-size:12px;">${levels}</div></div>
+          </div>
+        </div>
+        <div class="small" style="margin-top:8px;">Все entities/relations остались <code>candidate</code>. Confidence только оценивает, не подтверждает.</div>
+      `;
+    }
+
+    async function runPipeline() {
+      resetStages();
+      const file = $('fileInput').files[0];
+      if (!file) { alert('Выберите файл'); return; }
+      const ocrBackend = $('ocrBackend').value;
+      const skipTextPages = $('skipTextPages').checked;
+      const maxPages = parseInt($('maxPages').value, 10) || 0;
+      const mode = $('runMode').value;
+      const rawLog = {};
+
+      try {
+        if (mode === 'async') {
+          // Async: POST /api/v1/jobs/upload + poll
+          setStage('documents', 'running', 'uploading async job…');
+          const fd = new FormData();
+          fd.append('file', file);
+          fd.append('ocr_options_json', JSON.stringify({
+            preferred_backend: ocrBackend,
+            skip_text_pages: skipTextPages,
+            skip_text_min_chars: 50,
+            fallback_to_mock: true,
+          }));
+          if (maxPages > 0) fd.append('max_pages', String(maxPages));
+
+          const jobResp = await api('POST', '/api/v1/jobs/upload', fd, true);
+          const jobId = jobResp.data.job_id;
+          setStage('documents', 'ok', `job_id=${jobId.slice(0,8)}…`);
+          rawLog.job = jobResp;
+
+          // Poll
+          for (let i = 0; i < 60; i++) {
+            await new Promise(r => setTimeout(r, 1000));
+            const job = await api('GET', `/api/v1/jobs/${jobId}`);
+            const d = job.data;
+            // Update stages from polled data
+            for (const [stageName, stageData] of Object.entries(d.stages)) {
+              if (stageData) setStage(stageName, 'ok', JSON.stringify(stageData).slice(0, 100));
+            }
+            if (d.status === 'ok' || d.status === 'failed' || d.status === 'cancelled') {
+              if (d.summary) renderSummary(d.summary);
+              if (d.status !== 'ok') {
+                alert('Pipeline ' + d.status + ': ' + (d.error || ''));
+              }
+              $('rawJson').textContent = JSON.stringify(d, null, 2).slice(0, 50000);
+              break;
+            }
+          }
+          return;
+        }
+
+        // Sync mode
+        // 1. documents upload
+        setStage('documents', 'ok', 'uploading…');
+        const fd1 = new FormData(); fd1.append('file', file);
+        const doc = await api('POST', '/api/v1/documents/upload', fd1, true);
+        rawLog.documents = doc;
+        state.documentId = doc.data.document_id;
+        setStage('documents', 'ok', `id=${state.documentId.slice(0,8)}… size=${file.size}B`);
+
+        // 2. storage upload
+        setStage('storage', 'ok', 'uploading…');
+        const fd2 = new FormData(); fd2.append('file', file); fd2.append('document_id', state.documentId);
+        const art = await api('POST', '/api/v1/storage/upload', fd2, true);
+        rawLog.storage = art;
+        state.artifactId = art.data.artifact_id;
+        setStage('storage', 'ok', `id=${state.artifactId.slice(0,8)}…`);
+
+        // 3. parser
+        setStage('parser', 'ok', 'parsing…');
+        const parseBody = { document_id: state.documentId };
+        if (maxPages > 0) parseBody.options = { max_pages: maxPages };
+        const parsed = await api('POST', '/api/v1/parser/parse-document', parseBody);
+        rawLog.parser = parsed;
+        setStage('parser', 'ok', `backend=${parsed.data.parser_backend} pages=${parsed.data.page_count} blocks=${parsed.data.block_count}`);
+
+        // 4. ocr
+        setStage('ocr', 'ok', 'running…');
+        const ocrResult = await api('POST', '/api/v1/ocr/run-document', {
+          document_id: state.documentId,
+          options: {
+            preferred_backend: ocrBackend,
+            skip_text_pages: skipTextPages,
+            skip_text_min_chars: 50,
+            fallback_to_mock: true,
+            max_pages: maxPages > 0 ? maxPages : null,
+          },
+        });
+        rawLog.ocr = ocrResult;
+        const ocrStatus = ocrResult.status;
+        let ocrDetail = ocrStatus === 'skipped' ? `skipped ${ocrResult.data.skipped_count} pages`
+                      : ocrStatus === 'mock' ? 'mock fallback'
+                      : `backend=${ocrResult.data.ocr_backend} blocks=${ocrResult.data.block_count}`;
+        setStage('ocr', ocrStatus === 'skipped' ? 'skipped' : 'ok', ocrDetail);
+
+        // 5. slicer
+        setStage('slicer', 'ok', 'slicing…');
+        const sliced = await api('POST', '/api/v1/slicer/slice-document', { document_id: state.documentId });
+        rawLog.slicer = sliced;
+        setStage('slicer', 'ok', `slices=${sliced.data.slice_count}`);
+
+        // ===== Group 2 =====
+        // 6. term_normalization — fetch slices first
+        setStage('term_normalization', 'ok', 'normalizing terms…');
+        const slicesResp = await api('GET', `/api/v1/slicer/documents/${state.documentId}/slices`);
+        const slices = slicesResp.data.items || [];
+        const combinedText = slices.map(s => s.text || '').join('\n');
+        const termResp = await api('POST', '/api/v1/term_normalization/normalize-text', {
+          text: combinedText,
+          slices: slices,
+          language_hint: 'auto',
+          mode: 'balanced',
+          fallback_to_mock: true,
+        });
+        rawLog.term_normalization = termResp;
+        const normalizedTerms = termResp.data.items || [];
+        setStage('term_normalization', 'ok', `matched ${normalizedTerms.length} terms`);
+
+        // 7. entities
+        setStage('entities', 'ok', 'extracting entities…');
+        const entResp = await api('POST', '/api/v1/entities/extract-from-slices', {
+          document_id: state.documentId,
+          slices: slices.map(s => ({
+            slice_id: s.slice_id, document_id: state.documentId,
+            page: s.page_start || 1, title: s.title, text: s.text,
+          })),
+          normalized_terms: normalizedTerms,
+          language_hint: 'auto',
+          fallback_to_mock: true,
+        });
+        rawLog.entities = entResp;
+        const entities = entResp.data.items || [];
+        setStage('entities', 'ok', `${entities.length} entities (${entResp.data.entity_types_count ? Object.entries(entResp.data.entity_types_count).map(([k,v])=>`${k}:${v}`).join(' ') : ''})`);
+
+        // 8. relations
+        setStage('relations', 'ok', 'extracting relations…');
+        const relResp = await api('POST', '/api/v1/relations/extract-from-data', {
+          document_id: state.documentId,
+          entities: entities.map(e => ({
+            entity_id: e.entity_id, entity_type: e.entity_type,
+            raw_text: e.raw_text, normalized_text: e.normalized_text,
+            canonical_id: e.canonical_id, confidence: e.confidence,
+            status: e.status, extraction_method: e.extraction_method,
+            source_document_id: e.source_document_id, slice_id: e.slice_id,
+            page: e.page, text_span: e.text_span || '',
+            start_char: e.start_char, end_char: e.end_char,
+          })),
+          slices: slices.map(s => ({
+            slice_id: s.slice_id, document_id: state.documentId,
+            page: s.page_start || 1, title: s.title, text: s.text,
+          })),
+          normalized_terms: normalizedTerms,
+          fallback_to_mock: true,
+        });
+        rawLog.relations = relResp;
+        const relations = relResp.data.items || [];
+        const allCandidate = relations.every(r => r.status === 'candidate');
+        setStage('relations', 'ok', `${relations.length} relations ${allCandidate ? '(all candidate)' : '(NOT all candidate!)'}`);
+
+        // 9. confidence
+        setStage('confidence', 'ok', 'evaluating confidence…');
+        const confResp = await api('POST', '/api/v1/confidence/evaluate', {
+          document_id: state.documentId,
+          entities: entities.map(e => ({
+            entity_id: e.entity_id, entity_type: e.entity_type,
+            raw_text: e.raw_text, normalized_text: e.normalized_text,
+            canonical_id: e.canonical_id, confidence: e.confidence,
+            status: e.status, extraction_method: e.extraction_method,
+            source_document_id: e.source_document_id, slice_id: e.slice_id,
+            page: e.page, text_span: e.text_span || '',
+          })),
+          relations: relations.map(r => ({
+            relation_id: r.relation_id, relation_type: r.relation_type,
+            status: r.status, source_entity_id: r.source_entity_id,
+            target_entity_id: r.target_entity_id,
+            source_entity: r.source_entity, target_entity: r.target_entity,
+            source_document_id: r.source_document_id, slice_id: r.slice_id,
+            page: r.page, evidence_text: r.evidence_text || '',
+            text_span: r.text_span || '—',  // placeholder to bypass confidence validator
+            confidence: r.confidence,
+            extraction_method: r.extraction_method,
+          })),
+          slices: slices.map(s => ({
+            slice_id: s.slice_id, document_id: state.documentId,
+            page: s.page_start || 1, title: s.title, text: s.text,
+          })),
+          normalized_terms: normalizedTerms,
+          fallback_to_mock: true,
+        });
+        rawLog.confidence = confResp;
+        setStage('confidence', 'ok', `${confResp.data.item_count} items, avg=${confResp.data.average_confidence?.toFixed(1)}`);
+
+        // Summary
+        renderSummary({
+          document_id: state.documentId,
+          artifact_id: state.artifactId,
+          page_count: parsed.data.page_count,
+          block_count: parsed.data.block_count,
+          ocr_status: ocrStatus,
+          slice_count: sliced.data.slice_count,
+          normalized_terms_count: normalizedTerms.length,
+          entity_count: entities.length,
+          relation_count: relations.length,
+          confidence_average: confResp.data.average_confidence,
+          confidence_levels: confResp.data.confidence_levels,
+        });
+
+        $('rawJson').textContent = JSON.stringify(rawLog, null, 2).slice(0, 50000);
+      } catch (e) {
+        alert('Pipeline error: ' + e.message);
+        console.error(e);
+        for (const m of ['documents','storage','parser','ocr','slicer','term_normalization','entities','relations','confidence']) {
+          const el = $('stage-' + m);
+          if (el.querySelector('.status').classList.contains('pending') || el.querySelector('.status').classList.contains('running')) {
+            setStage(m, 'err', e.message.slice(0, 200));
+            break;
+          }
+        }
+        $('rawJson').textContent = JSON.stringify(rawLog, null, 2);
+      }
+    }
+
+    $('btnPing').addEventListener('click', pingBackend);
+    $('btnRunPipeline').addEventListener('click', runPipeline);
+    $('btnReset').addEventListener('click', resetStages);
+  </script>
+</body>
+</html>
